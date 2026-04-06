@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="loopflow-business-data" />
+        <module name="loopflow-tenant" />
+        <module name="loopflow-search" />
+        <module name="loopflow-common" />
+        <module name="loopflow-financial-accounting" />
+        <module name="loopflow-gateway" />
+        <module name="loopflow-management-accounting" />
+        <module name="loopflow-identity" />
+        <module name="loopflow-master-data" />
+        <module name="loopflow-workflow" />
+        <module name="loopflow-report" />
+        <module name="loopflow-metadata" />
+        <module name="loopflow-integration" />
+        <module name="loopflow-message" />
+        <module name="loopflow-tax" />
+        <module name="loopflow-rule-engine" />
+        <module name="loopflow-file" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>

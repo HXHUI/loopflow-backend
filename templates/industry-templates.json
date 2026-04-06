@@ -1,0 +1,468 @@
+{
+  "industryTemplates": {
+    "manufacturing": {
+      "name": "制造业解决方案",
+      "description": "适用于制造业企业的完整解决方案",
+      "entities": [
+        {
+          "objectName": "Product",
+          "displayName": "产品",
+          "description": "产品信息管理",
+          "attributes": [
+            {
+              "attributeName": "product_code",
+              "displayName": "产品编码",
+              "dataType": "string",
+              "isRequired": true,
+              "isUnique": true
+            },
+            {
+              "attributeName": "product_name",
+              "displayName": "产品名称",
+              "dataType": "string",
+              "isRequired": true
+            },
+            {
+              "attributeName": "product_type",
+              "displayName": "产品类型",
+              "dataType": "enum",
+              "values": ["原材料", "半成品", "成品"],
+              "isRequired": true
+            },
+            {
+              "attributeName": "unit_price",
+              "displayName": "单价",
+              "dataType": "decimal",
+              "isRequired": true
+            },
+            {
+              "attributeName": "unit",
+              "displayName": "单位",
+              "dataType": "string",
+              "isRequired": true
+            }
+          ]
+        },
+        {
+          "objectName": "BOM",
+          "displayName": "物料清单",
+          "description": "产品物料清单管理",
+          "attributes": [
+            {
+              "attributeName": "product_id",
+              "displayName": "产品ID",
+              "dataType": "reference",
+              "referenceObject": "Product",
+              "isRequired": true
+            },
+            {
+              "attributeName": "material_id",
+              "displayName": "物料ID",
+              "dataType": "reference",
+              "referenceObject": "Product",
+              "isRequired": true
+            },
+            {
+              "attributeName": "quantity",
+              "displayName": "数量",
+              "dataType": "decimal",
+              "isRequired": true
+            },
+            {
+              "attributeName": "unit_cost",
+              "displayName": "单位成本",
+              "dataType": "decimal",
+              "isRequired": true
+            }
+          ]
+        },
+        {
+          "objectName": "WorkOrder",
+          "displayName": "工单",
+          "description": "生产工单管理",
+          "attributes": [
+            {
+              "attributeName": "order_no",
+              "displayName": "工单号",
+              "dataType": "string",
+              "isRequired": true,
+              "isUnique": true
+            },
+            {
+              "attributeName": "product_id",
+              "displayName": "产品ID",
+              "dataType": "reference",
+              "referenceObject": "Product",
+              "isRequired": true
+            },
+            {
+              "attributeName": "quantity",
+              "displayName": "生产数量",
+              "dataType": "decimal",
+              "isRequired": true
+            },
+            {
+              "attributeName": "start_date",
+              "displayName": "开始日期",
+              "dataType": "date",
+              "isRequired": true
+            },
+            {
+              "attributeName": "end_date",
+              "displayName": "结束日期",
+              "dataType": "date",
+              "isRequired": false
+            },
+            {
+              "attributeName": "status",
+              "displayName": "状态",
+              "dataType": "enum",
+              "values": ["待生产", "生产中", "已完成", "已取消"],
+              "isRequired": true
+            }
+          ]
+        }
+      ],
+      "workflows": [
+        {
+          "processKey": "product_approval",
+          "processName": "产品审批流程",
+          "description": "新产品审批流程",
+          "definition": {
+            "nodes": [
+              {
+                "id": "start",
+                "type": "startEvent",
+                "name": "开始"
+              },
+              {
+                "id": "product_manager_check",
+                "type": "userTask",
+                "name": "产品经理审核",
+                "assignee": "product_manager",
+                "formKey": "product_approval_form"
+              },
+              {
+                "id": "technical_director_check",
+                "type": "userTask",
+                "name": "技术总监审核",
+                "assignee": "technical_director",
+                "formKey": "technical_approval_form"
+              },
+              {
+                "id": "end",
+                "type": "endEvent",
+                "name": "结束"
+              }
+            ],
+            "transitions": [
+              {
+                "from": "start",
+                "to": "product_manager_check"
+              },
+              {
+                "from": "product_manager_check",
+                "to": "technical_director_check",
+                "condition": "approval_result == 'approved'"
+              },
+              {
+                "from": "technical_director_check",
+                "to": "end"
+              }
+            ]
+          }
+        },
+        {
+          "processKey": "work_order_process",
+          "processName": "工单生产流程",
+          "description": "工单生产管理流程",
+          "definition": {
+            "nodes": [
+              {
+                "id": "start",
+                "type": "startEvent",
+                "name": "开始"
+              },
+              {
+                "id": "material_preparation",
+                "type": "userTask",
+                "name": "物料准备",
+                "assignee": "warehouse_manager",
+                "formKey": "material_preparation_form"
+              },
+              {
+                "id": "production",
+                "type": "userTask",
+                "name": "生产执行",
+                "assignee": "production_manager",
+                "formKey": "production_form"
+              },
+              {
+                "id": "quality_check",
+                "type": "userTask",
+                "name": "质量检验",
+                "assignee": "quality_inspector",
+                "formKey": "quality_check_form"
+              },
+              {
+                "id": "end",
+                "type": "endEvent",
+                "name": "结束"
+              }
+            ],
+            "transitions": [
+              {
+                "from": "start",
+                "to": "material_preparation"
+              },
+              {
+                "from": "material_preparation",
+                "to": "production"
+              },
+              {
+                "from": "production",
+                "to": "quality_check"
+              },
+              {
+                "from": "quality_check",
+                "to": "end"
+              }
+            ]
+          }
+        }
+      ],
+      "rules": [
+        {
+          "ruleName": "产品价格审批规则",
+          "ruleKey": "product_price_approval",
+          "description": "根据产品价格确定审批流程",
+          "condition": {
+            "type": "field",
+            "field": "Product.unit_price",
+            "operator": "greater_than",
+            "value": 10000
+          },
+          "action": {
+            "type": "workflow",
+            "action": "startProcess",
+            "processKey": "product_approval"
+          }
+        },
+        {
+          "ruleName": "工单自动分配规则",
+          "ruleKey": "work_order_auto_assign",
+          "description": "根据产品类型自动分配工单",
+          "condition": {
+            "type": "field",
+            "field": "WorkOrder.product_type",
+            "operator": "equals",
+            "value": "成品"
+          },
+          "action": {
+            "type": "assignment",
+            "action": "assignTo",
+            "assignee": "production_line_1"
+          }
+        }
+      ]
+    },
+    "retail": {
+      "name": "零售业解决方案",
+      "description": "适用于零售企业的完整解决方案",
+      "entities": [
+        {
+          "objectName": "Store",
+          "displayName": "门店",
+          "description": "门店信息管理",
+          "attributes": [
+            {
+              "attributeName": "store_code",
+              "displayName": "门店编码",
+              "dataType": "string",
+              "isRequired": true,
+              "isUnique": true
+            },
+            {
+              "attributeName": "store_name",
+              "displayName": "门店名称",
+              "dataType": "string",
+              "isRequired": true
+            },
+            {
+              "attributeName": "address",
+              "displayName": "地址",
+              "dataType": "text",
+              "isRequired": true
+            },
+            {
+              "attributeName": "manager_id",
+              "displayName": "店长ID",
+              "dataType": "reference",
+              "referenceObject": "User",
+              "isRequired": true
+            },
+            {
+              "attributeName": "area",
+              "displayName": "面积",
+              "dataType": "decimal",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "objectName": "SKU",
+          "displayName": "商品SKU",
+          "description": "商品SKU管理",
+          "attributes": [
+            {
+              "attributeName": "sku_code",
+              "displayName": "SKU编码",
+              "dataType": "string",
+              "isRequired": true,
+              "isUnique": true
+            },
+            {
+              "attributeName": "product_name",
+              "displayName": "商品名称",
+              "dataType": "string",
+              "isRequired": true
+            },
+            {
+              "attributeName": "category_id",
+              "displayName": "分类ID",
+              "dataType": "reference",
+              "referenceObject": "Category",
+              "isRequired": true
+            },
+            {
+              "attributeName": "price",
+              "displayName": "价格",
+              "dataType": "decimal",
+              "isRequired": true
+            },
+            {
+              "attributeName": "cost",
+              "displayName": "成本",
+              "dataType": "decimal",
+              "isRequired": true
+            }
+          ]
+        },
+        {
+          "objectName": "SalesOrder",
+          "displayName": "销售订单",
+          "description": "销售订单管理",
+          "attributes": [
+            {
+              "attributeName": "order_no",
+              "displayName": "订单号",
+              "dataType": "string",
+              "isRequired": true,
+              "isUnique": true
+            },
+            {
+              "attributeName": "store_id",
+              "displayName": "门店ID",
+              "dataType": "reference",
+              "referenceObject": "Store",
+              "isRequired": true
+            },
+            {
+              "attributeName": "customer_id",
+              "displayName": "客户ID",
+              "dataType": "reference",
+              "referenceObject": "Customer",
+              "isRequired": true
+            },
+            {
+              "attributeName": "total_amount",
+              "displayName": "总金额",
+              "dataType": "decimal",
+              "isRequired": true
+            },
+            {
+              "attributeName": "status",
+              "displayName": "状态",
+              "dataType": "enum",
+              "values": ["待确认", "已确认", "已发货", "已完成", "已取消"],
+              "isRequired": true
+            }
+          ]
+        }
+      ],
+      "workflows": [
+        {
+          "processKey": "sales_order_approval",
+          "processName": "销售订单审批流程",
+          "description": "销售订单审批流程",
+          "definition": {
+            "nodes": [
+              {
+                "id": "start",
+                "type": "startEvent",
+                "name": "开始"
+              },
+              {
+                "id": "store_manager_check",
+                "type": "userTask",
+                "name": "店长审核",
+                "assignee": "store_manager",
+                "formKey": "store_approval_form"
+              },
+              {
+                "id": "regional_manager_check",
+                "type": "userTask",
+                "name": "区域经理审核",
+                "assignee": "regional_manager",
+                "formKey": "regional_approval_form"
+              },
+              {
+                "id": "end",
+                "type": "endEvent",
+                "name": "结束"
+              }
+            ],
+            "transitions": [
+              {
+                "from": "start",
+                "to": "store_manager_check"
+              },
+              {
+                "from": "store_manager_check",
+                "to": "regional_manager_check",
+                "condition": "order_amount > 5000"
+              },
+              {
+                "from": "store_manager_check",
+                "to": "end",
+                "condition": "order_amount <= 5000"
+              },
+              {
+                "from": "regional_manager_check",
+                "to": "end"
+              }
+            ]
+          }
+        }
+      ],
+      "rules": [
+        {
+          "ruleName": "订单金额审批规则",
+          "ruleKey": "order_amount_approval",
+          "description": "根据订单金额确定审批流程",
+          "condition": {
+            "type": "field",
+            "field": "SalesOrder.total_amount",
+            "operator": "greater_than",
+            "value": 10000
+          },
+          "action": {
+            "type": "workflow",
+            "action": "startProcess",
+            "processKey": "sales_order_approval"
+          }
+        }
+      ]
+    }
+  }
+}

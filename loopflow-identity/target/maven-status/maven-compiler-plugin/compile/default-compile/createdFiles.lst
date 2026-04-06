@@ -1,0 +1,5 @@
+com\loopflow\identity\entity\Permission.class
+com\loopflow\identity\entity\Role.class
+com\loopflow\identity\service\AuthorizationService.class
+com\loopflow\identity\entity\User.class
+com\loopflow\identity\service\IdentityAuthenticationService.class

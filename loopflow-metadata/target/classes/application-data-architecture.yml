@@ -1,0 +1,86 @@
+# LoopFlow 数据架构配置文件
+
+# 数据存储层配置
+spring:
+  # 平台元数据库 (MySQL)
+  datasource:
+    master:
+      url: jdbc:mysql://localhost:3306/loopflow_master?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+      username: loopflow
+      password: loopflow123
+      driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # 租户业务数据库 (PostgreSQL)
+  datasource:
+    tenant:
+      url: jdbc:postgresql://localhost:5432/loopflow_tenant
+      username: loopflow
+      password: loopflow123
+      driver-class-name: org.postgresql.Driver
+  
+  # 数据缓存库 (Redis)
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+  
+  # 文档数据库 (MongoDB)
+  data:
+    mongodb:
+      uri: mongodb://loopflow:loopflow123@localhost:27017/loopflow_docs
+
+# 分析数据仓库 (ClickHouse)
+clickhouse:
+  url: jdbc:clickhouse://localhost:8123/loopflow_analytics
+  username: loopflow
+  password: loopflow123
+
+# 文件存储 (MinIO)
+minio:
+  endpoint: http://localhost:9001
+  access-key: loopflow
+  secret-key: loopflow123
+  bucket-name: loopflow-files
+
+# 消息队列 (RabbitMQ)
+rabbitmq:
+  host: localhost
+  port: 5672
+  username: loopflow
+  password: loopflow123
+  virtual-host: /
+
+# 数据流程配置
+data-flow:
+  # 业务事件处理
+  business-events:
+    enabled: true
+    batch-size: 100
+    timeout: 5000
+  
+  # ETL流程配置
+  etl:
+    enabled: true
+    schedule: "0 0 2 * * ?"  # 每天凌晨2点执行
+    batch-size: 1000
+  
+  # 数据同步配置
+  sync:
+    enabled: true
+    interval: 30000  # 30秒同步一次
+    batch-size: 500
+
+# 日志配置
+logging:
+  level:
+    com.loopflow.metadata: DEBUG
+    org.springframework.data: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

@@ -1,0 +1,47 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: loopflow-business-data
+  
+  # 数据源配置 - 租户业务数据库 (PostgreSQL)
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/tenant_business
+    username: loopflow
+    password: loopflow123
+    hikari:
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      # 注意：不能在这里硬编码schema，因为每个请求的schema可能不同
+      # schema 设置应该在 TenantInterceptor 或查询前动态设置
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+  global-config:
+    db-config:
+      id-type: ASSIGN_UUID
+  mapper-locations: classpath*:mapper/**/*Mapper.xml
+
+# 工作流服务配置
+workflow:
+  service:
+    url: http://localhost:8082
+
+# 日志配置
+logging:
+  level:
+    com.loopflow.businessdata: debug
+    org.springframework.web: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+

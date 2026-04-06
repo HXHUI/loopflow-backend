@@ -1,0 +1,5 @@
+com\loopflow\masterdata\entity\Counterparty.class
+com\loopflow\masterdata\entity\Product.class
+com\loopflow\masterdata\service\CounterpartyService.class
+com\loopflow\masterdata\service\ProductMaterialService.class
+com\loopflow\masterdata\entity\Material.class

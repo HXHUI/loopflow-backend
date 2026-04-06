@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/loopflow-business-data/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-business-data/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-common/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-file/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-file/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-financial-accounting/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-financial-accounting/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-identity/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-identity/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-integration/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-integration/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-management-accounting/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-management-accounting/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-master-data/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-master-data/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-message/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-message/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-metadata/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-metadata/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-report/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-report/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-rule-engine/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-rule-engine/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-search/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-tax/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-tax/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-tenant/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-tenant/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-workflow/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/loopflow-workflow/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

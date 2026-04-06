@@ -1,0 +1,9 @@
+com\loopflow\tenant\config\MyMetaObjectHandler.class
+com\loopflow\tenant\service\TenantService.class
+com\loopflow\tenant\service\impl\TenantServiceImpl.class
+com\loopflow\tenant\entity\TenantConfig.class
+com\loopflow\tenant\TenantApplication.class
+com\loopflow\tenant\controller\TenantController.class
+com\loopflow\tenant\mapper\TenantConfigMapper.class
+com\loopflow\tenant\entity\Tenant.class
+com\loopflow\tenant\mapper\TenantMapper.class

@@ -1,0 +1,9 @@
+com\loopflow\common\core\PageResult.class
+com\loopflow\common\core\QueryCondition.class
+com\loopflow\common\core\ResultCode.class
+com\loopflow\common\tenant\TenantContext.class
+com\loopflow\common\core\BaseEntity.class
+com\loopflow\common\tenant\TenantContextFilter.class
+com\loopflow\common\tenant\TenantInfo.class
+com\loopflow\common\core\PageQuery.class
+com\loopflow\common\core\Result.class

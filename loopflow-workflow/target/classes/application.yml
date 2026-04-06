@@ -1,0 +1,52 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: loopflow-workflow
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/tenant_business
+    username: loopflow
+    password: loopflow123
+
+# 关闭未用到的组件配置，保持最简
+
+# Flowable配置
+flowable:
+  # 数据库配置
+  database-schema-update: true
+  # 历史配置
+  history-level: full
+  # 检查流程定义
+  check-process-definitions: false
+  # 异步执行器配置
+  async-executor-activate: false
+  # 邮件配置
+  mail:
+    server:
+      default-from: loopflow@example.com
+      default-to: admin@example.com
+      default-subject: LoopFlow Notification
+
+  
+
+# 日志配置
+logging:
+  level:
+    com.loopflow.workflow: debug
+    org.springframework.web: debug
+    org.flowable: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+
+# 租户服务（用户查询桥接）
+tenant:
+  base-url: http://localhost:8084
+
+# 多租户（方案B）初始化配置
+loopflow:
+  tenants:
+    - tenant_20251029_1494

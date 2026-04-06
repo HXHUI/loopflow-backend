@@ -1,0 +1,4 @@
+com\loopflow\workflow\entity\ProcessTask.class
+com\loopflow\workflow\entity\ProcessInstance.class
+com\loopflow\workflow\entity\ProcessDefinition.class
+com\loopflow\workflow\WorkflowApplication.class

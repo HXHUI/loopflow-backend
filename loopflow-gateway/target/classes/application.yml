@@ -1,0 +1,173 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: loopflow-gateway
+  
+  # 服务发现配置
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: public
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        namespace: public
+        group: DEFAULT_GROUP
+        file-extension: yaml
+    
+    # 网关配置
+    gateway:
+      routes:
+        # 平台基础域路由
+        - id: tenant-management-service
+          uri: lb://loopflow-tenant
+          predicates:
+            - Path=/api/v1/tenant/**
+          filters:
+            - StripPrefix=3
+            - name: TenantRoutingFilter
+            
+        - id: identity-access-service
+          uri: lb://loopflow-identity
+          predicates:
+            - Path=/api/v1/identity/**
+          filters:
+            - StripPrefix=3
+            - name: AuthenticationFilter
+            
+        - id: metadata-service
+          uri: lb://loopflow-metadata
+          predicates:
+            - Path=/api/v1/metadata/**
+          filters:
+            - StripPrefix=3
+            - name: MetadataFilter
+            
+        - id: process-engine-service
+          uri: lb://loopflow-workflow
+          predicates:
+            - Path=/api/v1/process/**
+          filters:
+            - StripPrefix=3
+            - name: ProcessFilter
+            
+        # 核心业务域路由
+        - id: master-data-service
+          uri: lb://loopflow-master-data
+          predicates:
+            - Path=/api/v1/master-data/**
+          filters:
+            - StripPrefix=3
+            - name: MasterDataFilter
+            
+        - id: business-data-service
+          uri: lb://loopflow-business-data
+          predicates:
+            - Path=/api/v1/business-data/**
+          filters:
+            - StripPrefix=3
+            - name: BusinessDataFilter
+            
+        # 财务税务域路由
+        - id: financial-accounting-service
+          uri: lb://loopflow-financial-accounting
+          predicates:
+            - Path=/api/v1/financial-accounting/**
+          filters:
+            - StripPrefix=3
+            - name: FinancialFilter
+            
+        - id: management-accounting-service
+          uri: lb://loopflow-management-accounting
+          predicates:
+            - Path=/api/v1/management-accounting/**
+          filters:
+            - StripPrefix=3
+            - name: ManagementAccountingFilter
+            
+        - id: tax-service
+          uri: lb://loopflow-tax
+          predicates:
+            - Path=/api/v1/tax/**
+          filters:
+            - StripPrefix=3
+            - name: TaxFilter
+            
+        # 支撑域路由
+        - id: message-notification-service
+          uri: lb://loopflow-message
+          predicates:
+            - Path=/api/v1/message/**
+          filters:
+            - StripPrefix=3
+            - name: MessageFilter
+            
+        - id: file-management-service
+          uri: lb://loopflow-file
+          predicates:
+            - Path=/api/v1/file/**
+          filters:
+            - StripPrefix=3
+            - name: FileFilter
+            
+        - id: report-analysis-service
+          uri: lb://loopflow-report
+          predicates:
+            - Path=/api/v1/report/**
+          filters:
+            - StripPrefix=3
+            - name: ReportFilter
+            
+        - id: integration-service
+          uri: lb://loopflow-integration
+          predicates:
+            - Path=/api/v1/integration/**
+          filters:
+            - StripPrefix=3
+            - name: IntegrationFilter
+            
+        # 通用子域路由
+        - id: rule-service
+          uri: lb://loopflow-rule
+          predicates:
+            - Path=/api/v1/rule/**
+          filters:
+            - StripPrefix=3
+            - name: RuleFilter
+            
+        - id: search-service
+          uri: lb://loopflow-search
+          predicates:
+            - Path=/api/v1/search/**
+          filters:
+            - StripPrefix=3
+            - name: SearchFilter
+      
+      # 全局过滤器
+      default-filters:
+        - AddRequestHeader=X-Gateway-Source, loopflow-gateway
+        - AddRequestHeader=X-Tenant-Context, ${tenant.id}
+        - name: RequestLoggingFilter
+        - name: ResponseLoggingFilter
+        - name: RateLimitFilter
+        - name: SecurityFilter
+      
+      # 跨域配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-methods: "*"
+            allowed-headers: "*"
+            allow-credentials: true
+
+# 日志配置
+logging:
+  level:
+    com.loopflow.gateway: debug
+    org.springframework.cloud.gateway: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'

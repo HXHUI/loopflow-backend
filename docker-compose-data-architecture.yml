@@ -1,0 +1,121 @@
+version: '3.8'
+
+services:
+  # 平台元数据库 (MySQL)
+  mysql-master:
+    image: mysql:8.0
+    container_name: loopflow-mysql-master
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: platform_metadata
+      MYSQL_USER: loopflow
+      MYSQL_PASSWORD: loopflow123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_master_data:/var/lib/mysql
+      - ./sql/init-platform-metadata.sql:/docker-entrypoint-initdb.d/init-platform-metadata.sql
+    networks:
+      - loopflow-network
+
+  # 租户业务数据库 (PostgreSQL)
+  postgres-tenant:
+    image: postgres:15
+    container_name: loopflow-postgres-tenant
+    environment:
+      POSTGRES_DB: tenant_business
+      POSTGRES_USER: loopflow
+      POSTGRES_PASSWORD: loopflow123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_tenant_data:/var/lib/postgresql/data
+      - ./sql/init-tenant-business-postgres.sql:/docker-entrypoint-initdb.d/init-tenant-business-postgres.sql
+    networks:
+      - loopflow-network
+
+  # 分析数据仓库 (ClickHouse)
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: loopflow-clickhouse
+    environment:
+      CLICKHOUSE_DB: loopflow_analytics
+      CLICKHOUSE_USER: loopflow
+      CLICKHOUSE_PASSWORD: loopflow123
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    networks:
+      - loopflow-network
+
+  # 数据缓存库 (Redis)
+  redis:
+    image: redis:7-alpine
+    container_name: loopflow-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - loopflow-network
+
+  # 文档数据库 (MongoDB)
+  mongodb:
+    image: mongo:6
+    container_name: loopflow-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: loopflow
+      MONGO_INITDB_ROOT_PASSWORD: loopflow123
+      MONGO_INITDB_DATABASE: loopflow_docs
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - loopflow-network
+
+  # 文件存储 (MinIO)
+  minio:
+    image: minio/minio:latest
+    container_name: loopflow-minio
+    environment:
+      MINIO_ROOT_USER: loopflow
+      MINIO_ROOT_PASSWORD: loopflow123
+    ports:
+      - "9001:9000"
+      - "9002:9001"
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - loopflow-network
+
+  # 消息队列 (RabbitMQ)
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: loopflow-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: loopflow
+      RABBITMQ_DEFAULT_PASS: loopflow123
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - loopflow-network
+
+volumes:
+  mysql_master_data:
+  postgres_tenant_data:
+  clickhouse_data:
+  redis_data:
+  mongodb_data:
+  minio_data:
+  rabbitmq_data:
+
+networks:
+  loopflow-network:
+    driver: bridge

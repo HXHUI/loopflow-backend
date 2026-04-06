@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../loopflow_frontend"
+		}
+	],
+	"settings": {}
+}
